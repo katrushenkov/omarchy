@@ -1547,9 +1547,6 @@ Item {
           } else if ((event.key === Qt.Key_Backspace || Util.readingKey(event) === Qt.Key_Left || (event.modifiers === Qt.ControlModifier && event.key === Qt.Key_H)) && !root.filterText) {
             root.goBack()
             event.accepted = true
-          } else if (event.key === Qt.Key_Backspace && !root.filterText) {
-            root.goBack()
-            event.accepted = true
           } else if (event.key === Qt.Key_Up || (event.modifiers === Qt.ControlModifier && event.key === Qt.Key_K)) {
             root.select(-1)
             event.accepted = true
