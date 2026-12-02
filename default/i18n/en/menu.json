@@ -252,6 +252,9 @@
   "appearance.dock.background": {
     "label": "Dock Background"
   },
+  "appearance.dock.background.auto": {
+    "label": "Auto Dock"
+  },
   "appearance.dock.background.clear": {
     "label": "Clear Dock"
   },
@@ -604,7 +607,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -829,7 +832,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "install.editor.zed": {
     "label": "Zed"
