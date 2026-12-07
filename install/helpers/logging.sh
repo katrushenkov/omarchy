@@ -79,7 +79,8 @@ omarchy_leaf_platform() {
       ;;
     hardware/n1x.sh | \
       hardware/fix-n1x-gpu-memory.sh | \
-      hardware/asus/fix-asus-proart-p14-speakers.sh)
+      hardware/asus/fix-asus-proart-p14-speakers.sh | \
+      hardware/asus/fix-asus-proart-p16-speakers.sh)
       _platform_out=aarch64-n1x
       return 0
       ;;
@@ -118,6 +119,7 @@ omarchy_leaf_platform() {
       hardware/microsoft/surface-pro-11.sh | \
       hardware/microsoft/fix-surface-pro-11-boot.sh | \
       hardware/microsoft/surface-pro-12th-edition.sh | \
+      hardware/microsoft/surface-pro-12.sh | \
       hardware/microsoft/surface-laptop-7.sh | \
       hardware/microsoft/surface-laptop8.sh | \
       hardware/samsung/galaxy-book4-edge-14.sh | \
