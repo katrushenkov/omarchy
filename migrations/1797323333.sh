@@ -26,7 +26,7 @@ effective_sysctl() {
         if (k == key) val = v
       }
       END { print val }
-    '
+    ' || true
 }
 
 # Carry forward the 1795509904.sh vfs_cache_pressure reset across all RAM sizes
