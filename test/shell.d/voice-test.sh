@@ -20,6 +20,9 @@ assert.strictEqual(m.normalizePhase("bogus"), "idle");
 assert.strictEqual(m.labelForPhase("thinking"), "Thinking");
 assert.strictEqual(m.labelForPhase("listening", (key) => "TR:" + key), "TR:voice.listening");
 
+assert.strictEqual(m.truncateCaption("a".repeat(158) + "😀X", 160), "a".repeat(158) + "…");
+assert.strictEqual(m.truncateCaption("a".repeat(157) + "😀XY", 160), "a".repeat(157) + "😀…");
+
 const active = m.stateFromPayload(JSON.stringify({
   active: true,
   phase: "speaking",
@@ -617,6 +620,9 @@ try:
   assert rb._execute_local("open_app", {"name": "login"}, user_text="Log in as me.") is None
   assert rb._execute_local("desktop_action", {"action": "set_timer", "minutes": 1, "label": "CEO"}, user_text="Running as CEO.") is None
   assert rb._execute_local("desktop_action", {"action": "set_timer", "minutes": 5, "label": "tea"}, user_text="Set a 5 minute timer for tea") == "Timer set for 5 minutes for tea."
+  timer = router_spawned[-1]
+  assert timer[:4] == ["systemd-run", "--user", "--quiet", "--collect"] and timer[5] == "--timer-property=AccuracySec=1s", timer
+  assert abs(int(timer[4].removeprefix("--on-calendar=@")) - time.time() - 300) < 30, timer
 
   # 4. Coding task -> escalate(target=agent) routes to default agent!
   esc_out = "".join(rb.stream_reply("Audit the auth middleware", [], on_filler=fillers_heard.append))
@@ -724,7 +730,7 @@ class StubVoiceHandler(http.server.BaseHTTPRequestHandler):
     body = json.dumps({
       "models": {"stt": ["s"], "tts": ["t"], "vad": ["v"], "turn": ["u"]},
       "stt_languages": ["en_US", "tl"],
-      "tts_languages": ["da", "tl"], "voices": ["woman"], "tts_presets": {"da": ["woman"]},
+      "tts_languages": ["da", "tl", "pt-BR"], "voices": ["woman"], "tts_presets": {"da": ["woman"], "pt-BR": ["br_voice"]},
     }).encode()
     self.send_response(200)
     self.send_header("Content-Length", str(len(body)))
@@ -792,6 +798,9 @@ try:
   assert stub_speech_requests[-1]["voice"] == "man"
   cli.synthesize("Hej", voice="man", language="sv")
   assert stub_speech_requests[-1]["voice"] == "man"
+  cli.synthesize("Olá", language="pt")
+  assert stub_speech_requests[-1]["language"] == "pt-BR"
+  assert stub_speech_requests[-1]["voice"] == "br_voice"
   cli.synthesize("Kumusta", language="fil")
   assert stub_speech_requests[-1]["language"] == "tl"
   # The server drops idle kept-alive connections, as voice-lite does while a
